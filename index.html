@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Me desculpa? 💌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fff3f6;
+      --heart: #ff5a7a;
+      --paper: #ffffff;
+      --ink: #433a3f;
+      --accent: #ff7fa0;
+      --shadow: rgba(0,0,0,.08);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20px 20px, var(--heart) 6px, transparent 7px),
+        radial-gradient(circle at 60px 60px, var(--heart) 6px, transparent 7px),
+        radial-gradient(circle at 60px 20px, var(--heart) 6px, transparent 7px),
+        radial-gradient(circle at 20px 60px, var(--heart) 6px, transparent 7px),
+        var(--bg);
+      background-size: 80px 80px, 80px 80px, 80px 80px, 80px 80px, auto;
+      font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+    }
+    .card {
+      position: relative;
+      width: min(92vw, 680px);
+      padding: clamp(24px, 4vw, 40px);
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px var(--shadow);
+      border: 3px solid #ffd2dc;
+      overflow: hidden;
+      text-align: center;
+      isolation: isolate;
+    }
+    .card::before,
+    .card::after {
+      content: "❤ ❤ ❤ ❤ ❤ ❤ ❤";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 6px;
+      opacity: .25;
+      pointer-events: none;
+      z-index: -1;
+      white-space: nowrap;
+    }
+    .card::before { top: 10px; }
+    .card::after { bottom: 10px; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 800;
+    }
+    .subtitle {
+      font-size: clamp(16px, 3.5vw, 20px);
+      opacity: .9;
+      margin-bottom: 24px;
+    }
+    .sad-face {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 1.05em;
+      animation: pulse 1.4s infinite ease-in-out;
+      transform-origin: center;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .letter {
+      margin: 18px auto 26px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: clamp(16px, 3.5vw, 18px);
+      background: #fff6f8;
+      border: 2px dashed #ffc4d2;
+      padding: clamp(14px, 3.5vw, 18px);
+      border-radius: 12px;
+    }
+    .btn-row {
+      position: relative;
+      margin-top: 8px;
+      height: 100px;
+    }
+    .btn {
+      position: relative;
+      display: inline-block;
+      padding: 12px 22px;
+      margin: 6px 10px;
+      font-weight: 800;
+      font-size: clamp(16px, 3.8vw, 18px);
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .15s ease;
+      box-shadow: 0 6px 14px var(--shadow);
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: translateY(1px) scale(0.98); }
+    .btn-yes {
+      background: var(--heart);
+      color: white;
+    }
+    .btn-no {
+      background: white;
+      color: var(--ink);
+      border: 2px solid #ffd2dc;
+      position: absolute;
+      left: 50%;
+      top: 30px;
+      transform: translateX(-50%);
+    }
+    .footer-note {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="dialog" aria-labelledby="titulo" aria-describedby="texto">
+    <h1 id="titulo">Me desculpa?<span class="sad-face">:(</span></h1>
+    <p class="subtitle"> Eu errei com você e sinto muito mesmo </p>
+    <section id="texto" class="letter" aria-live="polite">
+      Queria me desculpar por não ter me expressado da forma correta. 
+      Sei que errei e não quero que isso estrague tudo entre a gente. Se você me desculpar,
+      prometo que vou me esforçar pra arrancar de você os sorrisos mais lindos 💗.
+    </section>
+    <div class="btn-row" id="arena">
+      <button class="btn btn-yes" id="btnYes" aria-label="Aceitar o pedido de desculpas">
+        Sim 💖
+      </button>
+      <button class="btn btn-no" id="btnNo" aria-label="Não aceitar (botão fujão)">
+        Não :(
+      </button>
+    </div>
+    <p class="footer-note">ps: o botão “não” sabe o que o seu coração quer de verdade e por isso está fugindo. ele sabe das coisas </p>
+  </main>
+
+  <script>
+    const YOUTUBE_URL = "https://youtu.be/-BjZmE2gtdo?si=lfn7jiWTW6IYMNuE";
+
+    const btnYes = document.getElementById('btnYes');
+    const btnNo  = document.getElementById('btnNo');
+    const arena  = document.getElementById('arena');
+    btnYes.addEventListener('click', () => {
+      window.location.href = YOUTUBE_URL;
+    });
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+    function moveNoButton(evX = null, evY = null) {
+      const aRect = arena.getBoundingClientRect();
+      const bRect = btnNo.getBoundingClientRect();
+      const btnW = bRect.width, btnH = bRect.height;
+      let cursorX = evX ?? (bRect.left + btnW/2);
+      let cursorY = evY ?? (bRect.top  + btnH/2);
+      const dangerRadius = 140;
+      const centerX = bRect.left + btnW/2, centerY = bRect.top  + btnH/2;
+      const dx = centerX - cursorX, dy = centerY - cursorY;
+      const dist = Math.hypot(dx, dy);
+      if (dist > dangerRadius) {
+        if (Math.random() < 0.08) placeRandom();
+        return;
+      }
+      const fleeFactor = Math.max(16, (dangerRadius - dist) * 0.9);
+      let newLeft = bRect.left + (dx / (dist || 1)) * fleeFactor;
+      let newTop  = bRect.top  + (dy / (dist || 1)) * fleeFactor;
+      newLeft -= aRect.left; newTop  -= aRect.top;
+      const margin = 6;
+      const maxLeft = aRect.width  - btnW - margin;
+      const maxTop  = aRect.height - btnH - margin;
+      newLeft = Math.min(Math.max(margin, newLeft), maxLeft);
+      newTop  = Math.min(Math.max(margin, newTop), maxTop);
+      btnNo.style.left = `${newLeft}px`;
+      btnNo.style.top  = `${newTop}px`;
+      btnNo.style.transform = "none";
+    }
+    function placeRandom() {
+      const aRect = arena.getBoundingClientRect();
+      const bRect = btnNo.getBoundingClientRect();
+      const margin = 6;
+      const maxLeft = aRect.width  - bRect.width  - margin;
+      const maxTop  = aRect.height - bRect.height - margin;
+      const newLeft = randomBetween(margin, Math.max(margin, maxLeft));
+      const newTop  = randomBetween(margin, Math.max(margin, maxTop));
+      btnNo.style.left = `${newLeft}px`;
+      btnNo.style.top  = `${newTop}px`;
+      btnNo.style.transform = "none";
+    }
+
+    arena.addEventListener('mousemove', (e) => moveNoButton(e.clientX, e.clientY), { passive: true });
+    arena.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      moveNoButton(t.clientX, t.clientY);
+    }, { passive: true });
+
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      placeRandom();
+    });
+
+    window.addEventListener('load', () => setTimeout(placeRandom, 400));
+    window.addEventListener('resize', () => placeRandom());
+  </script>
+</body>
+</html>
